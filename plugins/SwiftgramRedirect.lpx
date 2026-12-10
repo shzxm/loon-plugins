@@ -1,0 +1,20 @@
+#!name = Swiftgram Redirect
+#!desc = 将 Telegram 链接重定向到 Swiftgram。
+
+[Rule]
+DOMAIN-SUFFIX, swiftgram.app, PROXY
+
+[Rewrite]
+^https?://(t\.me|telegram\.(?:me|dog))/(?:\+|joinchat/)([A-Za-z0-9_-]+)/?$ 307 sg://join?invite=$2
+^https?://(t\.me|telegram\.(?:me|dog))/c/([0-9]+)/([0-9]+)/?$ 307 sg://privatepost?channel=$2&post=$3
+^https?://(t\.me|telegram\.(?:me|dog))/addstickers/([A-Za-z0-9_]+)/?$ 307 sg://addstickers?set=$2
+^https?://(t\.me|telegram\.(?:me|dog))/addemoji/([A-Za-z0-9_]+)/?$ 307 sg://addemoji?set=$2
+^https?://(t\.me|telegram\.(?:me|dog))/addtheme/([A-Za-z0-9_-]+)/?$ 307 sg://addtheme?slug=$2
+^https?://(t\.me|telegram\.(?:me|dog))/proxy/?\?([^#\s]+)$ 307 sg://proxy?$2
+^https?://(t\.me|telegram\.(?:me|dog))/socks/?\?([^#\s]+)$ 307 sg://socks?$2
+^https?://(t\.me|telegram\.(?:me|dog))/(?!(?:s|c|joinchat|addstickers|addemoji|addtheme|proxy|socks|share|iv|login|js|css|img|favicon)/)([A-Za-z0-9_]+)/([0-9]+)/?$ 307 sg://resolve?domain=$2&post=$3
+^https?://(t\.me|telegram\.(?:me|dog))/(?!(?:s|c|joinchat|addstickers|addemoji|addtheme|proxy|socks|share|iv|login|js|css|img|favicon)(?:/|\?|$))([A-Za-z0-9_]+)/?\?([^#\s]+)$ 307 sg://resolve?domain=$2&$3
+^https?://(t\.me|telegram\.(?:me|dog))/(?!(?:s|c|joinchat|addstickers|addemoji|addtheme|proxy|socks|share|iv|login|js|css|img|favicon)(?:/|$))([A-Za-z0-9_]+)/?$ 307 sg://resolve?domain=$2
+
+[MitM]
+hostname = t.me, telegram.me, telegram.dog
