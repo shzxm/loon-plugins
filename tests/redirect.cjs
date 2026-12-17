@@ -3,7 +3,8 @@ const fs = require('node:fs'), assert = require('node:assert/strict'), vm = requ
 const plugins = {}, errors = [];
 let patterns = 0, scripts = 0, cases = 0;
 for (const file of fs.readdirSync('plugins').filter(f => f.endsWith('.lpx'))) {
-  const text = fs.readFileSync('plugins/'+file,'utf8');
+  const source = fs.readFileSync('plugins/'+file,'utf8');
+  const text = source.replaceAll('${clientScheme}', source.match(/^clientScheme = select, "(\w+)"/m)?.[1] ?? '${clientScheme}');
   const lines = text.split(/\r?\n/).filter(l => l.trim() && !l.trim().startsWith('#'));
   const rules = plugins[file.slice(0,-4)] = [];
   if (!/^#!name\s*=\s*\S/m.test(text)) errors.push(file+' name');
