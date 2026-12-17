@@ -15,7 +15,7 @@
 
 
 [Script]
-request if ${url} ~= /^https:\/\/(?:c\.pc\.qq\.com\/(?:middlem|middlect|index|ios)\.html|pingtas\.qq\.com\/webview\/pingd|cgi\.connect\.qq\.com\/qqconnectopen\/get_urlinfoForQQV2)\?/i then script("https://raw.githubusercontent.com/harmonizr/loon-plugins/main/scripts/link-target.js") with tag="[QQ]链接跳转", requires_body=false
+request if ${url} ~= /^https:\/\/(?:c\.pc\.qq\.com\/(?:middlem|middlect|index|ios)\.html|pingtas\.qq\.com\/webview\/pingd|cgi\.connect\.qq\.com\/qqconnectopen\/get_urlinfoForQQV2)\?/i then script("https://raw.githubusercontent.com/shzxm/loon-plugins/main/scripts/link-target.js") with tag="[QQ]链接跳转", requires_body=false
 
 [MitM]
 hostname = pingtas.qq.com, c.pc.qq.com, cgi.connect.qq.com
